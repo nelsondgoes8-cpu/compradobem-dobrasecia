@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Catalog, stores and causes are mock data in src/lib/data.ts; swap for backend later. Why: UI-first build, backend to connect later.
+- Cart lives in React context (src/lib/cart.tsx) mounted in __root. Why: shared across pages without a backend yet.
+- Brand colors are tokens in src/styles.css (brand gradient, gold, impact). Why: single source for the vibrant palette.
