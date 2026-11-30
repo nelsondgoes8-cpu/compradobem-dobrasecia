@@ -21,6 +21,10 @@ export const Route = createFileRoute("/produto/$productId")({
           { property: "og:description", content: "Varejo e atacado direto do Brás com impacto social." },
           { property: "og:type", content: "product" },
           { name: "twitter:card", content: "summary_large_image" },
+          ...(loaderData.product.image.startsWith("https://") ? [
+            { property: "og:image", content: loaderData.product.image },
+            { name: "twitter:image", content: loaderData.product.image },
+          ] : []),
         ]
       : [{ title: "Produto não encontrado" }, { name: "robots", content: "noindex" }],
   }),

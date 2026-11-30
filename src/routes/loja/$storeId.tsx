@@ -19,6 +19,10 @@ export const Route = createFileRoute("/loja/$storeId")({
           { property: "og:description", content: "Fábrica verificada do Brás no BrásFull." },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
+          ...(loaderData.store.cover.startsWith("https://") ? [
+            { property: "og:image", content: loaderData.store.cover },
+            { name: "twitter:image", content: loaderData.store.cover },
+          ] : []),
         ]
       : [{ title: "Loja não encontrada" }, { name: "robots", content: "noindex" }],
   }),

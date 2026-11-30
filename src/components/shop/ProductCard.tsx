@@ -25,7 +25,7 @@ export function ProductCard({ p }: { p: Product }) {
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-3">
         <div className="flex flex-wrap gap-1">
-          <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-foreground">Fullcenter Brás</span>
+          <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-foreground">Direto do Brás</span>
           <span className="rounded bg-impact/15 px-1.5 py-0.5 text-[10px] font-bold text-impact">+{p.impactPct}% #COMPRADOBEM</span>
         </div>
         <Link to="/produto/$productId" params={{ productId: p.id }} className="line-clamp-2 text-sm font-medium hover:text-primary">{p.name}</Link>

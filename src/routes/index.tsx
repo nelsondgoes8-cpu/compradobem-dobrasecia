@@ -7,12 +7,14 @@ import { ImpactBar, ProductCard } from "@/components/shop/ProductCard";
 import { brl, campaign, categories, causes, products, stores } from "@/lib/data";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
+import { CommerceHub } from "@/components/shop/CommerceHub";
+import { PartnerSolutions } from "@/components/shop/PartnerSolutions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "BrásFull — Fábricas do Brás + #COMPRADOBEM" },
-      { name: "description", content: "Varejo, atacado e live commerce direto do Brás. Loja de R$ 10 e #CamisetaNoCopo 760ml com impacto social." },
+      { name: "description", content: "Achadinhos do Brás e da 25, Live Commerce, provador virtual e Chat Commerce. Produtos para revendedores, +Vendas Academy e soluções de IA." },
       { property: "og:title", content: "BrásFull — Fábricas do Brás + #COMPRADOBEM" },
       { property: "og:description", content: "Cada compra destina uma porcentagem para causas sociais verificadas." },
       { property: "og:type", content: "website" },
@@ -85,14 +87,17 @@ function CopoCard({ p }: { p: (typeof products)[number] }) {
 }
 
 function Index() {
+  const [collection, setCollection] = useState("todas");
   const copos = products.filter((p) => p.copo);
+  const filteredCopos = copos.filter(p => collection === "todas" || p.collection === collection);
   const dez = products.filter((p) => p.tenReais);
   const geral = products.filter((p) => !p.copo && !p.tenReais);
   const pct = Math.round((campaign.sold / campaign.goal) * 100);
 
   return (
-    <main className="mx-auto max-w-7xl space-y-12 px-4 py-6">
+    <main className="mx-auto max-w-7xl space-y-8 px-4 py-4">
       <HeroCarousel />
+      <CommerceHub />
 
       <section aria-label="Categorias" className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 pb-2">
         {categories.map((c) => (
@@ -107,7 +112,7 @@ function Index() {
         ))}
       </section>
 
-      <section id="camisetanocopo" className="scroll-mt-28 overflow-hidden rounded-3xl bg-card shadow-card">
+      <section id="camisetanocopo" className="scroll-mt-40 overflow-hidden border-y">
         <div className="grid gap-6 bg-impact/10 p-6 md:grid-cols-[1.3fr_1fr] md:p-8">
           <div>
             <span className="inline-flex items-center gap-1 rounded-full bg-impact px-3 py-1 text-xs font-bold text-impact-foreground"><Sprout className="h-3.5 w-3.5" /> CROWDFUNDING SOCIAL AO VIVO</span>
@@ -124,19 +129,24 @@ function Index() {
           </div>
         </div>
         <div className="px-4 pt-6 md:px-6">
-          <h3 className="text-xl font-extrabold">Quatro estampas. Uma compra do bem.</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Florescer · Oceano · Espalhe Luz · Juntos Somos Mais</p>
+          <h3 className="text-xl font-extrabold">Estampas lindas. Camiseta e copo combinando.</h3>
+          <p className="mt-1 text-sm text-muted-foreground">Autorais, Natal, torcida e heróis para presentear ou revender.</p>
+          <div className="mt-4 flex flex-wrap gap-2" aria-label="Filtrar estampas">
+            {[['todas', 'Todas'], ['autorais', 'Autorais'], ['natal', 'Natal'], ['torcida', 'Times & torcida'], ['herois', 'Heróis Marvel']].map(([id, label]) => <Button key={id} size="sm" variant={collection === id ? "default" : "outline"} aria-pressed={collection === id} onClick={() => setCollection(id ?? 'todas')}>{label}</Button>)}
+          </div>
+          <p className="mt-3 text-[11px] text-muted-foreground">Imagens conceituais. Personagens e marcas dependem de licenciamento para comercialização.</p>
         </div>
         <div className="grid grid-cols-2 gap-4 p-4 md:p-6 lg:grid-cols-4">
-          {copos.map((p) => <CopoCard key={p.id} p={p} />)}
+          {filteredCopos.map((p) => <CopoCard key={p.id} p={p} />)}
         </div>
       </section>
 
-      <section id="loja-10" className="scroll-mt-28 overflow-hidden rounded-3xl bg-card shadow-card">
+      <section id="loja-10" className="scroll-mt-40 overflow-hidden border-y">
         <div className="flex flex-wrap items-center justify-between gap-4 bg-brand p-6 text-primary-foreground">
           <div>
-            <p className="flex items-center gap-1 text-sm font-bold"><Flame className="h-4 w-4" /> OFERTA RELÂMPAGO</p>
-            <h2 className="text-2xl sm:text-3xl">LOJA DE R$ 10 — PREÇO ÚNICO FULLCENTER</h2>
+            <p className="flex items-center gap-1 text-sm font-bold"><Flame className="h-4 w-4" /> ACHADINHOS PARA COMPRAR E REVENDER</p>
+            <h2 className="text-2xl sm:text-3xl">Achadinhos do Brás e da 25</h2>
+            <p className="mt-2 text-sm font-semibold">Seleção de R$ 10 · Varejo e atacado</p>
           </div>
           <div className="text-primary-foreground"><p className="mb-1 text-xs font-semibold">Termina em</p><Countdown /></div>
         </div>
@@ -146,7 +156,8 @@ function Index() {
       </section>
 
       <section id="fabricas" className="scroll-mt-28">
-        <h2 className="mb-4 text-2xl">Fábricas & Lojistas Verificados do Brás</h2>
+        <h2 className="mb-2 text-2xl">Direto do Brás — confira nossas ofertas</h2>
+        <p className="mb-4 text-sm text-muted-foreground">Produtos para sua loja, sua revenda e suas próximas vendas.</p>
         <div className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 pb-2">
           {stores.map((s) => (
             <Link key={s.id} to="/loja/$storeId" params={{ storeId: s.id }} className="flex w-24 shrink-0 flex-col items-center gap-1.5 text-center">
@@ -163,11 +174,13 @@ function Index() {
       </section>
 
       <section id="produtos" className="scroll-mt-28">
-        <h2 className="mb-4 text-2xl">Produtos & Serviços do Ecossistema</h2>
+        <h2 className="mb-2 text-2xl">Produtos para revendedores e sacoleiras</h2>
+        <p className="mb-4 text-sm text-muted-foreground">Confira as condições de atacado em cada produto.</p>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {geral.map((p) => <ProductCard key={p.id} p={p} />)}
         </div>
       </section>
+      <PartnerSolutions />
     </main>
   );
 }

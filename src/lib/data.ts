@@ -3,6 +3,9 @@ import oceano from "@/assets/conjunto-oceano.jpg";
 import solar from "@/assets/conjunto-solar.jpg";
 import conexoes from "@/assets/conjunto-conexoes.jpg";
 import colecao from "@/assets/colecao-estampas.jpg";
+import natal from "@/assets/conjunto-natal.jpg";
+import torcida from "@/assets/conjunto-torcida.jpg";
+import herois from "@/assets/conjunto-herois.jpg";
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=70`;
 
@@ -21,6 +24,7 @@ export type Product = {
   impactPct: number;
   tenReais?: boolean;
   copo?: boolean;
+  collection?: "autorais" | "natal" | "torcida" | "herois";
 };
 
 export type Store = { id: string; name: string; avatar: string; cover: string; live: boolean; followers: number; segment: string };
@@ -47,7 +51,7 @@ export const stores: Store[] = [
   { id: "glow-estetica", name: "Glow Estética", avatar: u("photo-1522335789203-aabd1fc54bc9"), cover: u("photo-1522335789203-aabd1fc54bc9"), live: false, followers: 9800, segment: "Serviços & Estética" },
 ];
 
-const copo = (id: string, name: string, image: string): Product => ({ id, name, image, price: 59.9, oldPrice: 79.9, wholesalePrice: 39.9, wholesaleMin: 10, storeId: "copo-do-bem", rating: 4.9, reviews: 812, category: "copo", impactPct: 15, copo: true });
+const copo = (id: string, name: string, image: string, collection: Product["collection"] = "autorais"): Product => ({ id, name, image, price: 59.9, oldPrice: 79.9, wholesalePrice: 39.9, wholesaleMin: 10, storeId: "copo-do-bem", rating: 4.9, reviews: 812, category: "copo", impactPct: 15, copo: true, ...(collection ? { collection } : {}) });
 const dez = (id: string, name: string, img: string): Product => ({ id, name, image: u(img), price: 10, oldPrice: 24.9, wholesalePrice: 7.5, wholesaleMin: 12, storeId: "achadinhos-10", rating: 4.6, reviews: 230, category: "dez", impactPct: 5, tenReais: true });
 
 export const products: Product[] = [
@@ -55,6 +59,9 @@ export const products: Product[] = [
   copo("copo-costura", "#CamisetaNoCopo — Oceano", oceano),
   copo("copo-escola", "#CamisetaNoCopo — Espalhe Luz", solar),
   copo("copo-verde", "#CamisetaNoCopo — Juntos Somos Mais", conexoes),
+  copo("copo-natal", "#CamisetaNoCopo — Magia de Natal", natal, "natal"),
+  copo("copo-torcida", "#CamisetaNoCopo — Torcida Brasil", torcida, "torcida"),
+  copo("copo-herois", "#CamisetaNoCopo — Heróis Marvel (conceito)", herois, "herois"),
   dez("dez-oculos", "Óculos de Sol Retrô", "photo-1572635196237-14b3f281503f"),
   dez("dez-brinco", "Brinco Argola Dourada", "photo-1611652022419-a9419f74343d"),
   dez("dez-tee", "Camiseta Básica Algodão", "photo-1521572163474-6864f9cf17ab"),

@@ -42,10 +42,10 @@ function CartPage() {
   return (
     <main className="mx-auto grid max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[1fr_380px]">
       <div className="space-y-4">
-        <h1 className="text-3xl">Carrinho Multi-Loja & Fullcenter</h1>
+        <h1 className="text-3xl">Carrinho Multi-Loja · Direto do Brás</h1>
         {[...groups.entries()].map(([storeId, items]) => (
           <section key={storeId} className="overflow-hidden rounded-2xl bg-card shadow-card">
-            <div className="bg-brand px-4 py-2 text-sm font-bold text-primary-foreground">🏭 {getStore(storeId)?.name ?? storeId} · Fullcenter Brás</div>
+            <div className="bg-brand px-4 py-2 text-sm font-bold text-primary-foreground">🏭 {getStore(storeId)?.name ?? storeId} · Direto do Brás</div>
             {items.map((l) => (
               <div key={l.key} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 border-b p-3 last:border-0">
                 <img src={l.product.image} alt="" width={64} height={64} className="h-16 w-16 rounded-lg object-cover" />

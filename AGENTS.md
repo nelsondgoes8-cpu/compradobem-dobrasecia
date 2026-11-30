@@ -34,3 +34,5 @@ use the editor.
 - Cart lives in React context (src/lib/cart.tsx) mounted in __root. Why: shared across pages without a backend yet.
 - Brand colors are tokens in src/styles.css (brand gradient, gold, impact). Why: single source for the vibrant palette.
 - Each printed shirt-and-cup set has its own catalog image; selecting a social cause does not change the print. Why: the artwork and beneficiary are independent choices.
+- Partner offerings are defined in a shared browser-safe module and presented on /solucoes; selections stay in session until a backend is requested. Why: one catalog powers the homepage and detailed offerings without implying a completed enrollment.
+- CommerceHub shares one selected product across live preview, photo comparison and scripted chat, using the existing cart context; all unconnected AI and streaming states must be labeled demonstrative. Why: UI-first commerce stays interconnected without misrepresenting working AI or storing private photos.

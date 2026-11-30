@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, LayoutDashboard, Search, ShoppingCart, Store } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { Button } from "@/components/ui/button";
 
-const msg = "🔥 DIRETO DAS FÁBRICAS DO BRÁS + FULLCENTER  |  🌱 #COMPRADOBEM: Sua compra transforma vidas em tempo real!";
+const msg = "🔥 ACHADINHOS DO BRÁS E DA 25  |  📺 LIVE COMMERCE + IA VAREJISTA  |  🌱 #COMPRADOBEM: Sua compra transforma vidas!";
 const tips = ["Loja de R$ 10", "#CamisetaNoCopo", "Fabricantes do Brás", "Jeans atacado", "Live Commerce"];
 
 export function SiteHeader() {
@@ -28,7 +29,7 @@ export function SiteHeader() {
           <div className="order-last w-full lg:order-none lg:flex-1">
             <form onSubmit={(e) => e.preventDefault()} className="flex overflow-hidden rounded-full border-2 border-primary bg-card">
               <input aria-label="Buscar" placeholder="Buscar na Loja de R$ 10, #CamisetaNoCopo, fabricantes do Brás..." className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-sm outline-hidden" />
-              <button aria-label="Pesquisar" className="bg-brand px-5 text-primary-foreground"><Search className="h-5 w-5" /></button>
+              <Button aria-label="Pesquisar" type="submit" className="h-auto rounded-none bg-brand px-5"><Search className="h-5 w-5" /></Button>
             </form>
             <div className="no-scrollbar mt-1.5 hidden gap-2 overflow-x-auto text-xs text-muted-foreground lg:flex">
               {tips.map((t) => <button key={t} className="whitespace-nowrap hover:text-primary">{t}</button>)}
@@ -47,6 +48,15 @@ export function SiteHeader() {
             </Link>
           </nav>
         </div>
+        <nav aria-label="Ecossistema do Brás" className="no-scrollbar mx-auto flex max-w-7xl gap-5 overflow-x-auto border-t px-4 py-2 text-xs font-bold">
+          <Link to="/" hash="live-commerce" className="flex shrink-0 items-center gap-1 text-brand-red">📺 Live + IA</Link>
+          <Link to="/" hash="camisetanocopo" className="shrink-0">Estampas & presentes</Link>
+          <Link to="/" hash="loja-10" className="shrink-0">Brás e 25</Link>
+          <Link to="/solucoes" hash="rota" className="shrink-0">MÉTODO R.O.T.A</Link>
+          <Link to="/solucoes" hash="academy" className="shrink-0">+Vendas Academy</Link>
+          <Link to="/solucoes" hash="afiliados" className="shrink-0">Afiliados</Link>
+          <Link to="/solucoes" hash="franquias" className="shrink-0">Franquias</Link>
+        </nav>
       </header>
     </>
   );
@@ -57,7 +67,8 @@ export function SiteFooter() {
     <footer className="mt-16 bg-foreground py-10 text-sm text-background/70">
       <div className="mx-auto max-w-7xl px-4">
         <p className="font-display text-lg font-extrabold text-background">BrásFull · Marketplace #COMPRADOBEM</p>
-        <p className="mt-2 max-w-xl">Mais de 700 fábricas do Brás conectadas. Cada compra destina automaticamente uma porcentagem para causas sociais verificadas.</p>
+        <p className="mt-2 max-w-xl">Direto do Brás e da 25. Produtos, educação e tecnologia para vender mais. Cada compra destina uma porcentagem para causas #COMPRADOBEM.</p>
+        <div className="mt-4 flex flex-wrap gap-4"><Link to="/solucoes" hash="academy">+Vendas Academy</Link><Link to="/solucoes" hash="crm">CRM e IA Varejista</Link><Link to="/solucoes" hash="afiliados">Afiliados</Link><Link to="/solucoes" hash="franquias">Franquias</Link></div>
       </div>
     </footer>
   );
