@@ -1,4 +1,8 @@
-import camisetaCopo from "@/assets/camiseta-copo.jpg";
+import camisetaCopo from "@/assets/conjunto-jardim.jpg";
+import oceano from "@/assets/conjunto-oceano.jpg";
+import solar from "@/assets/conjunto-solar.jpg";
+import conexoes from "@/assets/conjunto-conexoes.jpg";
+import colecao from "@/assets/colecao-estampas.jpg";
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=70`;
 
@@ -37,20 +41,20 @@ export const stores: Store[] = [
   { id: "jeans-total", name: "Jeans Total", avatar: u("photo-1542272604-787c3835535d"), cover: u("photo-1542272604-787c3835535d"), live: false, followers: 31500, segment: "Jeans & Atacado" },
   { id: "urban-men", name: "Urban Men", avatar: u("photo-1617137968427-85924c800a22"), cover: u("photo-1617137968427-85924c800a22"), live: true, followers: 22100, segment: "Moda Masculina" },
   { id: "passo-certo", name: "Passo Certo", avatar: u("photo-1595950653106-6c9ebd614d3a"), cover: u("photo-1595950653106-6c9ebd614d3a"), live: false, followers: 18700, segment: "Calçados" },
-  { id: "copo-do-bem", name: "#CamisetaNoCopo", avatar: camisetaCopo, cover: camisetaCopo, live: true, followers: 67300, segment: "#COMPRADOBEM" },
+  { id: "copo-do-bem", name: "#CamisetaNoCopo", avatar: camisetaCopo, cover: colecao, live: true, followers: 67300, segment: "#COMPRADOBEM" },
   { id: "achadinhos-10", name: "Achadinhos R$10", avatar: u("photo-1572635196237-14b3f281503f"), cover: u("photo-1572635196237-14b3f281503f"), live: false, followers: 54000, segment: "Tudo por R$ 10" },
   { id: "bolsas-sp", name: "Bolsas SP", avatar: u("photo-1584917865442-de89df76afd3"), cover: u("photo-1584917865442-de89df76afd3"), live: true, followers: 12900, segment: "Bolsas" },
   { id: "glow-estetica", name: "Glow Estética", avatar: u("photo-1522335789203-aabd1fc54bc9"), cover: u("photo-1522335789203-aabd1fc54bc9"), live: false, followers: 9800, segment: "Serviços & Estética" },
 ];
 
-const copo = (id: string, name: string): Product => ({ id, name, image: camisetaCopo, price: 59.9, oldPrice: 79.9, wholesalePrice: 39.9, wholesaleMin: 10, storeId: "copo-do-bem", rating: 4.9, reviews: 812, category: "copo", impactPct: 15, copo: true });
+const copo = (id: string, name: string, image: string): Product => ({ id, name, image, price: 59.9, oldPrice: 79.9, wholesalePrice: 39.9, wholesaleMin: 10, storeId: "copo-do-bem", rating: 4.9, reviews: 812, category: "copo", impactPct: 15, copo: true });
 const dez = (id: string, name: string, img: string): Product => ({ id, name, image: u(img), price: 10, oldPrice: 24.9, wholesalePrice: 7.5, wholesaleMin: 12, storeId: "achadinhos-10", rating: 4.6, reviews: 230, category: "dez", impactPct: 5, tenReais: true });
 
 export const products: Product[] = [
-  copo("copo-fome", "#CamisetaNoCopo — Fome Zero"),
-  copo("copo-costura", "#CamisetaNoCopo — Costura que Liberta"),
-  copo("copo-escola", "#CamisetaNoCopo — Escola Viva"),
-  copo("copo-verde", "#CamisetaNoCopo — Brás Mais Verde"),
+  copo("copo-fome", "#CamisetaNoCopo — Florescer", camisetaCopo),
+  copo("copo-costura", "#CamisetaNoCopo — Oceano", oceano),
+  copo("copo-escola", "#CamisetaNoCopo — Espalhe Luz", solar),
+  copo("copo-verde", "#CamisetaNoCopo — Juntos Somos Mais", conexoes),
   dez("dez-oculos", "Óculos de Sol Retrô", "photo-1572635196237-14b3f281503f"),
   dez("dez-brinco", "Brinco Argola Dourada", "photo-1611652022419-a9419f74343d"),
   dez("dez-tee", "Camiseta Básica Algodão", "photo-1521572163474-6864f9cf17ab"),

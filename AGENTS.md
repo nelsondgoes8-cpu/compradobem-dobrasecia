@@ -33,3 +33,4 @@ use the editor.
 - Catalog, stores and causes are mock data in src/lib/data.ts; swap for backend later. Why: UI-first build, backend to connect later.
 - Cart lives in React context (src/lib/cart.tsx) mounted in __root. Why: shared across pages without a backend yet.
 - Brand colors are tokens in src/styles.css (brand gradient, gold, impact). Why: single source for the vibrant palette.
+- Each printed shirt-and-cup set has its own catalog image; selecting a social cause does not change the print. Why: the artwork and beneficiary are independent choices.

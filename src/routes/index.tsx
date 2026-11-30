@@ -6,6 +6,7 @@ import { HeroCarousel } from "@/components/shop/HeroCarousel";
 import { ImpactBar, ProductCard } from "@/components/shop/ProductCard";
 import { brl, campaign, categories, causes, products, stores } from "@/lib/data";
 import { useCart } from "@/lib/cart";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,11 +48,10 @@ function Countdown() {
   );
 }
 
-function CopoCard({ id }: { id: string }) {
-  const p = products.find((x) => x.id === id)!;
+function CopoCard({ p }: { p: (typeof products)[number] }) {
   const [size, setSize] = useState("M");
   const { add } = useCart();
-  const causeId = causes.find((c) => p.id.includes(c.id.slice(0, 4)))?.id ?? causes[0]!.id;
+  const causeId = causes.find((c) => p.id.includes(c.id.slice(0, 4)))?.id ?? causes[0]?.id ?? "";
   const [cause, setCause] = useState(causeId);
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-card">
@@ -62,23 +62,23 @@ function CopoCard({ id }: { id: string }) {
       <div className="flex flex-1 flex-col gap-2 p-3">
         <p className="text-sm font-semibold">{p.name}</p>
         <label className="text-xs text-muted-foreground">
-          Estampa / causa
+          Causa apoiada
           <select value={cause} onChange={(e) => setCause(e.target.value)} className="mt-1 w-full rounded-lg border bg-card px-2 py-1.5 text-sm text-foreground">
             {causes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </label>
         <div className="flex gap-1.5" role="group" aria-label="Tamanho">
           {["P", "M", "G", "GG"].map((s) => (
-            <button key={s} onClick={() => setSize(s)} aria-pressed={size === s} className={`h-8 flex-1 rounded-lg border text-xs font-bold ${size === s ? "border-primary bg-accent text-accent-foreground" : ""}`}>{s}</button>
+            <Button variant="outline" size="sm" key={s} onClick={() => setSize(s)} aria-pressed={size === s} className={`h-8 flex-1 px-0 text-xs font-bold ${size === s ? "border-primary bg-accent text-accent-foreground" : ""}`}>{s}</Button>
           ))}
         </div>
         <div className="mt-auto flex items-baseline gap-2">
           <span className="text-brand font-display text-xl font-extrabold">{brl(p.price)}</span>
           {p.oldPrice && <span className="text-xs text-muted-foreground line-through">{brl(p.oldPrice)}</span>}
         </div>
-        <button onClick={() => { add(p.id, { size, causeId: cause }); toast.success(`#CamisetaNoCopo ${size} no carrinho 🌱`); }} className="rounded-xl bg-impact py-2 text-sm font-bold text-impact-foreground hover:opacity-90">
-          Apoiar & Comprar #CamisetaNoCopo
-        </button>
+        <Button onClick={() => { add(p.id, { size, causeId: cause }); toast.success(`${p.name} ${size} no carrinho 🌱`); }} className="h-auto whitespace-normal rounded-xl bg-impact py-2 text-sm font-bold text-impact-foreground hover:bg-impact/90">
+          Apoiar & Comprar
+        </Button>
       </div>
     </div>
   );
@@ -123,8 +123,12 @@ function Index() {
             </div>
           </div>
         </div>
+        <div className="px-4 pt-6 md:px-6">
+          <h3 className="text-xl font-extrabold">Quatro estampas. Uma compra do bem.</h3>
+          <p className="mt-1 text-sm text-muted-foreground">Florescer · Oceano · Espalhe Luz · Juntos Somos Mais</p>
+        </div>
         <div className="grid grid-cols-2 gap-4 p-4 md:p-6 lg:grid-cols-4">
-          {copos.map((p) => <CopoCard key={p.id} id={p.id} />)}
+          {copos.map((p) => <CopoCard key={p.id} p={p} />)}
         </div>
       </section>
 
